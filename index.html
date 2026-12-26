@@ -2,159 +2,281 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111827">
-  <title>SmartBite Café | Digital Menu</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartBite Cafe | Food Menu</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #f8fafc;
-      color: #1e293b;
-    }
+body {
+  font-family: Arial, sans-serif;
+  background: #f8fafc;
+  color: #172033;
+}
 
-    header {
-      background: #111827;
-      color: white;
-      padding: 22px 18px;
-      text-align: center;
-    }
+header {
+  background: #111827;
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
-    header h1 {
-      font-size: 27px;
-      color: #4ade80;
-    }
+.logo {
+  color: #4ade80;
+  font-size: 23px;
+  font-weight: bold;
+}
 
-    header p {
-      margin-top: 7px;
-      color: #cbd5e1;
-    }
+header span {
+  font-size: 13px;
+  color: #cbd5e1;
+}
 
-    .hero {
-      background: #166534;
-      color: white;
-      padding: 45px 20px;
-      text-align: center;
-    }
+.hero {
+  padding: 48px 20px;
+  text-align: center;
+  background: linear-gradient(135deg,#14532d,#166534);
+  color: white;
+}
 
-    .hero h2 {
-      font-size: 30px;
-      margin-bottom: 12px;
-    }
+.hero h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
 
-    .hero p {
-      line-height: 1.6;
-    }
+.hero p {
+  line-height: 1.6;
+  color: #dcfce7;
+}
 
-    .menu {
-      padding: 28px 16px;
-      max-width: 850px;
-      margin: auto;
-    }
+.menu {
+  max-width: 950px;
+  margin: auto;
+  padding: 30px 16px;
+}
 
-    .menu h2 {
-      margin-bottom: 20px;
-      text-align: center;
-    }
+.menu h2 {
+  text-align: center;
+  font-size: 27px;
+  margin-bottom: 22px;
+}
 
-    .categories {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
+.filters {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding-bottom: 16px;
+}
 
-    .category {
-      background: white;
-      border-radius: 12px;
-      padding: 22px 12px;
-      text-align: center;
-      box-shadow: 0 3px 12px #00000010;
-    }
+.filters button {
+  border: 1px solid #d1d5db;
+  border-radius: 25px;
+  padding: 11px 17px;
+  background: white;
+  color: #172033;
+  white-space: nowrap;
+  font-size: 14px;
+  cursor: pointer;
+}
 
-    .category .emoji {
-      font-size: 38px;
-      margin-bottom: 10px;
-    }
+.filters button.active {
+  background: #166534;
+  color: white;
+  border-color: #166534;
+}
 
-    .category h3 {
-      font-size: 17px;
-    }
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 15px;
+}
 
-    .notice {
-      margin-top: 25px;
-      padding: 16px;
-      background: #dcfce7;
-      border-radius: 10px;
-      text-align: center;
-      color: #166534;
-    }
+.card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 3px 14px #00000010;
+}
 
-    footer {
-      background: #111827;
-      color: #cbd5e1;
-      padding: 22px;
-      text-align: center;
-      margin-top: 30px;
-    }
-  </style>
+.card img {
+  width: 100%;
+  height: 135px;
+  object-fit: cover;
+  display: block;
+}
+
+.info {
+  padding: 13px;
+}
+
+.info h3 {
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.info p {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.5;
+  min-height: 36px;
+}
+
+.price {
+  color: #15803d;
+  font-weight: bold;
+  font-size: 17px;
+  margin-top: 12px;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 30px;
+  color: #64748b;
+}
+
+footer {
+  margin-top: 30px;
+  padding: 25px;
+  background: #111827;
+  color: #cbd5e1;
+  text-align: center;
+  line-height: 1.8;
+}
+
+@media(min-width:650px) {
+  .products {
+    grid-template-columns: repeat(3,1fr);
+  }
+
+  .card img {
+    height: 190px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <h1>SmartBite Café</h1>
-    <p>Fresh Food • Great Taste • Happy Moments</p>
-  </header>
+<header>
+  <div>
+    <div class="logo">SmartBite Cafe</div>
+    <span>Fresh Food • Happy Moments</span>
+  </div>
+  <div>🍽️ MENU</div>
+</header>
 
-  <section class="hero">
-    <h2>Welcome to SmartBite!</h2>
-    <p>Discover delicious food and explore our digital menu.</p>
-  </section>
+<section class="hero">
+  <h1>Delicious Food, Every Day!</h1>
+  <p>Discover your favourite meals at SmartBite Cafe.</p>
+</section>
 
-  <main class="menu">
-    <h2>Explore Our Menu</h2>
+<main class="menu">
 
-    <div class="categories">
+  <h2>Our Food Menu</h2>
 
-      <div class="category">
-        <div class="emoji">🍔</div>
-        <h3>Burgers</h3>
+  <div class="filters">
+    <button class="active" onclick="filterMenu('All',this)">All</button>
+    <button onclick="filterMenu('Burgers',this)">🍔 Burgers</button>
+    <button onclick="filterMenu('Pizza',this)">🍕 Pizza</button>
+    <button onclick="filterMenu('Drinks',this)">🥤 Drinks</button>
+    <button onclick="filterMenu('Desserts',this)">🍰 Desserts</button>
+  </div>
+
+  <div class="products" id="products">
+
+    <article class="card" data-category="Burgers">
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="Classic burger">
+      <div class="info">
+        <h3>Classic Burger</h3>
+        <p>Juicy burger with fresh lettuce and cheese.</p>
+        <div class="price">PKR 550</div>
       </div>
+    </article>
 
-      <div class="category">
-        <div class="emoji">🍕</div>
-        <h3>Pizza</h3>
+    <article class="card" data-category="Burgers">
+      <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=600" alt="Cheese burger">
+      <div class="info">
+        <h3>Cheese Burger</h3>
+        <p>Delicious burger loaded with melted cheese.</p>
+        <div class="price">PKR 650</div>
       </div>
+    </article>
 
-      <div class="category">
-        <div class="emoji">🥤</div>
-        <h3>Drinks</h3>
+    <article class="card" data-category="Pizza">
+      <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" alt="Pizza">
+      <div class="info">
+        <h3>Italian Pizza</h3>
+        <p>Classic pizza with cheese and fresh toppings.</p>
+        <div class="price">PKR 1200</div>
       </div>
+    </article>
 
-      <div class="category">
-        <div class="emoji">🍰</div>
-        <h3>Desserts</h3>
+    <article class="card" data-category="Pizza">
+      <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=600" alt="Cheese pizza">
+      <div class="info">
+        <h3>Cheese Pizza</h3>
+        <p>Rich cheese and a delicious crispy crust.</p>
+        <div class="price">PKR 1400</div>
       </div>
+    </article>
 
-    </div>
+    <article class="card" data-category="Drinks">
+      <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600" alt="Cold drink">
+      <div class="info">
+        <h3>Fresh Drink</h3>
+        <p>A refreshing cold drink for your meal.</p>
+        <div class="price">PKR 180</div>
+      </div>
+    </article>
 
-    <div class="notice">
-      <strong>Our Digital Menu</strong>
-      <p>More delicious options coming soon!</p>
-    </div>
-  </main>
+    <article class="card" data-category="Desserts">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600" alt="Chocolate cake">
+      <div class="info">
+        <h3>Chocolate Cake</h3>
+        <p>Rich chocolate dessert for sweet moments.</p>
+        <div class="price">PKR 350</div>
+      </div>
+    </article>
 
-  <footer>
-    <p>© 2026 SmartBite Café</p>
-    <p>Powered by SmartMenu</p>
-  </footer>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 SmartBite Cafe</p>
+  <p>Powered by SmartMenu</p>
+</footer>
+
+<script>
+function filterMenu(category, button) {
+
+  const cards = document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+    if (
+      category === "All" ||
+      card.dataset.category === category
+    ) {
+      card.style.display = "block";
+    } else {
+      card.style.display = "none";
+    }
+  });
+
+  document.querySelectorAll(".filters button")
+    .forEach(btn => btn.classList.remove("active"));
+
+  button.classList.add("active");
+}
+</script>
 
 </body>
 </html>
