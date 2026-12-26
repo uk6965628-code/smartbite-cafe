@@ -216,6 +216,41 @@ footer {
   margin-top: 20px;
 }
 
+.checkout {
+  max-width: 850px;
+  margin: 20px auto;
+  padding: 22px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 3px 14px #00000010;
+}
+
+.checkout h2 {
+  margin-bottom: 18px;
+}
+
+.checkout input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  font-size: 16px;
+}
+
+.whatsapp-btn {
+  width: 100%;
+  padding: 15px;
+  margin-top: 15px;
+  background: #25D366;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
 </style>
 </head>
 
@@ -241,6 +276,30 @@ footer {
 <section class="hero">
   <h1>Delicious Food, Every Day!</h1>
   <p>Discover your favourite meals at SmartBite Cafe.</p>
+
+<section class="checkout">
+  <h2>🧾 Customer Checkout</h2>
+
+  <input
+    type="text"
+    id="customer-name"
+    placeholder="Enter your name"
+  >
+
+  <input
+    type="tel"
+    id="customer-phone"
+    placeholder="Enter your phone number"
+  >
+
+  <button
+    class="whatsapp-btn"
+    onclick="sendWhatsAppOrder()"
+  >
+    Send Order on WhatsApp
+  </button>
+</section>
+
 </section>
 
 <main class="menu">
@@ -447,6 +506,59 @@ function filterMenu(category, button) {
 
   button.classList.add("active");
 }
+
+function sendWhatsAppOrder() {
+
+  if (cart.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
+
+  const customerName =
+    document.getElementById("customer-name").value.trim();
+
+  const customerPhone =
+    document.getElementById("customer-phone").value.trim();
+
+  if (!customerName || !customerPhone) {
+    alert("Please enter your name and phone number.");
+    return;
+  }
+
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
+  );
+
+  let message = "🍽️ *NEW SMARTBITE ORDER*\n\n";
+
+  message += "Customer: " + customerName + "\n";
+  message += "Phone: " + customerPhone + "\n";
+  message += "Table: " + (tableNumber || "Takeaway") + "\n\n";
+
+  message += "*ORDER DETAILS*\n";
+
+  cart.forEach(item => {
+    message +=
+      item.name + " x " + item.quantity +
+      " = PKR " +
+      (item.price * item.quantity) + "\n";
+  });
+
+  message += "\n*TOTAL: PKR " + total + "*\n";
+  message += "\nPlease confirm this order.";
+
+  const whatsappNumber = "923324252682";
+
+  const whatsappURL =
+    "https://wa.me/" +
+    whatsappNumber +
+    "?text=" +
+    encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank");
+}
+
 </script>
 
 </body>
