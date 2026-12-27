@@ -119,6 +119,44 @@ products=products.filter(x=>x.id!==id);
 save();
 }
 
+function editProduct(id){
+const p=products.find(x=>x.id===id);
+if(!p)return;
+
+const newName=prompt("Enter food name:",p.name);
+if(newName===null)return;
+
+const newPrice=prompt("Enter price (PKR):",p.price);
+if(newPrice===null)return;
+
+const price=Number(newPrice);
+
+if(!newName.trim() || !Number.isFinite(price) || price<=0){
+alert("Enter a valid name and price.");
+return;
+}
+
+const newCategory=prompt(
+"Enter category: Burgers, Pizza, Drinks, Desserts",
+p.category
+);
+
+if(newCategory===null)return;
+
+const allowed=["Burgers","Pizza","Drinks","Desserts"];
+
+if(!allowed.includes(newCategory)){
+alert("Invalid category.");
+return;
+}
+
+p.name=newName.trim();
+p.price=price;
+p.category=newCategory;
+
+save();
+}
+
 function render(){
 document.getElementById("count").textContent=products.length;
 
@@ -148,12 +186,16 @@ const toggle=document.createElement("button");
 toggle.textContent=p.available?"Mark unavailable":"Mark available";
 toggle.onclick=()=>toggleProduct(p.id);
 
+const edit=document.createElement("button");
+edit.textContent="Edit";
+edit.onclick=()=>editProduct(p.id);
+
 const remove=document.createElement("button");
 remove.textContent="Delete";
 remove.className="delete";
 remove.onclick=()=>deleteProduct(p.id);
 
-div.append(title,details,toggle,remove);
+div.append(title,details,toggle,edit,remove);
 area.appendChild(div);
 });
 }
