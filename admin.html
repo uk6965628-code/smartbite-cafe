@@ -67,13 +67,65 @@ button{padding:11px 15px;border:0;border-radius:8px;background:#166534;color:whi
 <div id="products"></div>
 </section>
 
+<section class="panel">
+<h2>Restaurant Settings</h2>
+
+<input id="restaurant-name"
+placeholder="Restaurant Name">
+
+<input id="restaurant-whatsapp"
+placeholder="WhatsApp Number"
+value="923324252682">
+
+<label>
+<input type="checkbox" id="restaurant-open" checked
+style="width:auto">
+Restaurant is Open
+</label>
+
+<br><br>
+
+<button onclick="saveSettings()">Save Settings</button>
+
+<p class="muted" id="settings-message"></p>
+</section>
+
 </main>
 
 <script>
 let products = JSON.parse(
 localStorage.getItem("smartbiteProducts") || "[]"
 );
+let settings = JSON.parse(
+localStorage.getItem("smartbiteSettings") || "{}"
+);
 
+function loadSettings(){
+document.getElementById("restaurant-name").value =
+settings.name || "";
+
+document.getElementById("restaurant-whatsapp").value =
+settings.whatsapp || "923324252682";
+
+document.getElementById("restaurant-open").checked =
+settings.isOpen !== false;
+}
+
+function saveSettings(){
+settings = {
+name: document.getElementById("restaurant-name").value.trim(),
+whatsapp: document.getElementById("restaurant-whatsapp").value.trim(),
+isOpen: document.getElementById("restaurant-open").checked
+};
+
+localStorage.setItem(
+"smartbiteSettings",
+JSON.stringify(settings)
+);
+
+document.getElementById("settings-message").textContent =
+"Settings saved successfully!";
+}
 function save(){
 localStorage.setItem(
 "smartbiteProducts",
@@ -200,6 +252,7 @@ area.appendChild(div);
 });
 }
 
+loadSettings();
 render();
 </script>
 
