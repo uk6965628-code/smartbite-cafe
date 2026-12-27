@@ -252,6 +252,17 @@ footer {
 }
 
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://crdhnphirlvojuyvrbyy.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_OQTlggOuBMHPHC9OCfRTlA_2voViKNA";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script>
 </head>
 
 <body>
